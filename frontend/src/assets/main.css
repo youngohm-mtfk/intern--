@@ -1,0 +1,108 @@
+:root{
+  color-scheme: dark;
+
+  /* Design tokens used across every component. These were previously
+     defined in App.vue (not part of the uploaded files) — moved here,
+     into the global stylesheet, so no single component file can
+     accidentally drop them again. */
+  --bg: #0a0708;
+  --surface: #150d10;
+  --surface-2: #1c1114;
+  --border: rgba(255, 255, 255, 0.08);
+
+  --text: #f5f1f2;
+  --text-muted: #b9b0b3;
+  --text-dim: #6f666b;
+
+  --pink: #ff2d8c;
+  --pink-soft: rgba(255, 45, 140, 0.12);
+  --danger: #ff5470;
+
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  min-width: 320px;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+a {
+  font-weight: 500;
+  text-decoration: inherit;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 1em;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+
+/* Global tactile feedback: every button (and link-styled buttons) gets a
+   quick, subtle press-down so clicks feel acknowledged immediately. */
+button:active,
+a.btn:active {
+  transform: scale(0.96);
+}
+
+/* Respect users who've asked for reduced motion at the OS level. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Global click "spark": every pink primary button across the app (hero
+   CTA, "เพิ่มเวลา", "เพิ่มบันทึก", form "บันทึก" buttons, login button, etc.)
+   gets the same quick radiant flash on press. */
+.btn.primary {
+  position: relative;
+  overflow: visible;
+}
+.btn.primary::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(255,255,255,0.55), rgba(255,255,255,0) 65%);
+  opacity: 0;
+  transform: scale(.5);
+  pointer-events: none;
+}
+.btn.primary:active::after {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity .35s ease, transform .35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn.primary::after { display: none; }
+}
